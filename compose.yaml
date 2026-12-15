@@ -1,0 +1,13 @@
+services:
+  crosspost:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DELIVERY_DB: /data/state.sqlite3
+    volumes:
+      - bridge-data:/data
+
+volumes:
+  bridge-data:
